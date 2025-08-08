@@ -1,0 +1,33 @@
+print("\n")
+print("Enter digits to compute an average of all the digits entered")
+print("Enter \"0\" to finish entering the numbers. It will not be counted in the addition during cumputing the average")
+
+number_of_digits_entered = 0
+sum_of_digits_entered = 0
+list_of_digits_entered = []
+
+while True:
+    user_entered_number = input("Enter number: ")
+    try:
+        user_entered_number = float(user_entered_number)
+        if user_entered_number == 0:
+            if number_of_digits_entered == 0:
+                print("You must enter at least one non-zero number before exiting.")
+                continue
+            else:
+                break
+        else:
+            list_of_digits_entered.append(user_entered_number)
+            sum_of_digits_entered += sum_of_digits_entered
+            number_of_digits_entered += 1
+    except ValueError:
+        print("Invalid input. Please enter a number.")
+
+print("\n")
+print("Digits entered are:", list_of_digits_entered)
+print("Total Digits entered:", number_of_digits_entered)
+print("Sum of digits:", sum_of_digits_entered)
+print("Average of digits provided:", sum_of_digits_entered / number_of_digits_entered)
+print("\n")
+print("Exiting program. Bye")
+print("\n")
